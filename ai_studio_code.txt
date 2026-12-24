@@ -1,0 +1,26 @@
+#!/bin/bash
+set -e -E
+
+GEMINI_API_KEY="$GEMINI_API_KEY"
+
+cat << 'EOF' > request.json
+{
+    "model": "models/gemini-4-hydrogen",
+    "input": "INSERT_INPUT_HERE",
+    "tools": [
+        {
+            "type": "google_search"
+        }
+    ],
+    "generation_config": {
+        "max_output_tokens": 65536,
+        "thinking_level": "high"
+    }
+}
+EOF
+
+curl \
+-X POST \
+-H "Content-Type: application/json" \
+"https://generativelanguage.googleapis.com/v1beta/interactions?key=${GEMINI_API_KEY}" -d '@request.json'
+
